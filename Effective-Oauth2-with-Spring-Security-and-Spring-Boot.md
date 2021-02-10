@@ -47,3 +47,32 @@
 * By value is preferred as it saves you the hop to the identity provider.
 * However anyone who had access to the token has the visibility of the contents. In certain circumstances, data could be confidential and might give information about the types of roles authorized in the application.
 * This can be solved by encryption or the use of opaque tokens.
+
+###### Evolution Of Security Token
+* Need a standard way to communicate tokens
+* 1990's -> Kerberous Protocol specific.
+* 2002's -> SAML protocol specific. (XML)
+* 2015 -> JSON protocol Agnostic.
+-> JSON Web Tokens (JWTs)
+ - Light Weight - JSON map of information
+ - Verifiable : Digitally signed and Base 64 URL encoded
+ - Protocol Agnostic - Can be used standalone.
+![](https://github.com/Amitha353/Angular_Projects/blob/main/Spring-Oauth2/images/JWT_opaque.PNG)
+ 
+-> JWT
+- JSON is a Bade64 URL-encoded, it so that it can be transmitted easily in the header, even in the URL.
+- Although the payload is large, it can exceed the maximum length of the URL or header. 
+- The message is split into 3 parts:
+![](https://github.com/Amitha353/Angular_Projects/blob/main/Spring-Oauth2/images/JWT_fields.PNG)
+- JWT can be thought of as a signed cookie.
+- With a JWT a mobile user can authenticate with an identity provider.
+- The identity provider will gather the user information and permissions into a JSON map, sign it, create a JWT, and send it to the client.
+- Now rather than the state being on the server it is on the client side.
+- The client then includes it in every request that they make.
+![](https://github.com/Amitha353/Angular_Projects/blob/main/Spring-Oauth2/images/JWT_transmit.PNG)
+- The server is stateless and does not maintain and lookup state scales really well.
+
+* JWT is a collection of standards - It is a standard token format.
+- Hence we need standards like OAuth2 to define how to delegate access or which identity fields are require for federated access such as OpenID connect.
+![](https://github.com/Amitha353/Angular_Projects/blob/main/Spring-Oauth2/images/JWT_stack.PNG)
+----------------------------------------------------------------------------
