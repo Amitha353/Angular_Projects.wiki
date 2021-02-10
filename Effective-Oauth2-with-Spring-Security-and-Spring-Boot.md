@@ -23,6 +23,13 @@
 - This would be passed down with each request and each endpoint would authenticate the username and password with a identity provider.
 - This approach does not scale.
  - Each hop requires a call to the identity provider to authenticate the credentials and retrieve the identity details.
- - To many services are handling credentials.
+ - To many services are handling credentials increases the chances of them being leaked.
+![](https://github.com/Amitha353/Angular_Projects/blob/main/Spring-Oauth2/images/basic_auth.PNG)
 
-- 
+* Improvement
+- After authentication with credentials is performed with the identity provider, an identifier like a GUID, is returned.
+- This identifier can be sent instead. The identifier is a pointer in the identity server.
+- It can then be passed around to other services. The services can verify and source the identity details from the provider.
+- This solves the password problem as it is no longer handled by the services.
+- This is essentially a token.
+![](https://github.com/Amitha353/Angular_Projects/blob/main/Spring-Oauth2/images/token_authentication.PNG)
