@@ -33,3 +33,17 @@
 - This solves the password problem as it is no longer handled by the services.
 - This is essentially a token.
 ![](https://github.com/Amitha353/Angular_Projects/blob/main/Spring-Oauth2/images/token_authentication.PNG)
+- However in the current form it is no different from a password, if a token leaks it could be used to access any information.
+- It can be worse than a password since the user cannot simply change it.
+- It also does not solve the scaling problem due to the identity checks at each hop.
+- Hence tokens have an expiry time associated with them, to limit damage if exposed.
+-> These token are referred to as (Opaque tokens by Reference).
+ * It is a reference to the resource
+-> Another type is By Value Token
+ * It includes the state information within - username, email, bearer of the token is authorized for, hence eliminating the need to call the identity provider.
+ * Hence, services can use the public keys of the provider to ensure it is valid.
+ * These tokens are generally signed by the provider.
+![](https://github.com/Amitha353/Angular_Projects/blob/main/Spring-Oauth2/images/tokenTypes.PNG)
+* By value is preferred as it saves you the hop to the identity provider.
+* However anyone who had access to the token has the visibility of the contents. In certain circumstances, data could be confidential and might give information about the types of roles authorized in the application.
+* This can be solved by encryption or the use of opaque tokens.
