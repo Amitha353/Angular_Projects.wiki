@@ -116,3 +116,6 @@
 - Refresh tokens need to be stored securely on the client. If they are leaked they can be used by a malicious party to keep re-requesting access tokens. Hence they need to have expiry date and single use.
 - Each time an access token is retrieved a new refresh token is issued as well.
 ![](https://github.com/Amitha353/Angular_Projects/blob/main/Spring-Oauth2/images/Oauth2.PNG) 
+------------------------------------------------------------------
+##### Oauth is "Delegated Authorization" and not "Authorization"
+-> It is a resource owner giving a third party access to a protected resource on their behalf.
