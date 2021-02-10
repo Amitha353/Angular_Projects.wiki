@@ -76,3 +76,43 @@
 - Hence we need standards like OAuth2 to define how to delegate access or which identity fields are require for federated access such as OpenID connect.
 ![](https://github.com/Amitha353/Angular_Projects/blob/main/Spring-Oauth2/images/JWT_stack.PNG)
 ----------------------------------------------------------------------------
+#### Oauth2
+- An open standard used to protect a resource known as the protected resource.
+- Understand the actors involved in OAuth (Railway Analogy)
+* A passenger wants to ride a train from Stop A to Stop B.
+-> In OAuth the passenger is the `client` - the entity that wants access to the protected resource. 
+- the train trip is the `protected resource`.
+- The train trip is protected by the train station.
+- In order for the passenger to get on the train, they need to get through the gates. 
+-> In OAuth, the train station would be known as the `resource server`.
+* Resource Server - An entity capable of authorizing access to the protected resource.
+-> In order to get through the gates the passenger needs valid tickets.
+* In OAuth, that would be known as the token -> It can be by value where the details are visible on the ticket, or like an eticket where the details of the trip are stored on the server and need to be looked up to validate.
+*In order to get a valid ticket the passenger needs to use a ticket machine. The ticket Machine is the Authorization server, the entity responsible to issue tokens. However, before it can issue a token, it must check with the train company on the price and if they authorize access to the trip.
+* The train company is the resource owner. Resource owner -> an entity capable of authorizing access to a protected resource.
+####### Roles in Oauth 2
+1. Client-> Entity that wants access to a protected resource. [User/Passenger]
+2. Protected Resource -> Access the application [Train Trip]
+3. Resource Server -> An entity capable of authorizing access to the protected resource. [Train Station]
+4. Authorization Server -> Entity Responsible to issue tokens. [Ticket Machine]
+5. Resource Owner -> An entity capable of authorizing access to a protected resource. [A Train Company]
+6. Token -> Identification entity to progress with the authentication. [Ticket/eTicket]
+--------------------------------------------------------------------------
+#### Authorization Code Grant
+*Victoria - The resource owner want to encrypt her holdings with the Client app (Crypto Portfolio)
+* Crypto-portfolio and Facebook have a trust relationship. Crypto Portfolio is a registered client with Facebook and has unique client id and client key.
+* Hence Victoria can authorize Crypto Portfolio to perform actions on her facebook account on her behalf, such as access her profile data, post on her wall, or access her friends list, etc.
+1. Crypto-portfolio will display the option - login with facebook.
+2. If Victoria clicks it, then crypto-portfolio will send a redirect request to Facebook's authorization server via her browser.
+3. First, facebook will need to authenticate Victoria, she needs to sign in. Once authenticated. Facebook using the clientId and scope sees that the client "Crypto Portfolio" wants to access her profile and email.
+4. This point Facebook will ask Victoria for her consent.
+5. If Victoria agrees, Facebook will then send a redirect response to the client via the browser with the URI specified by Crypto portfolio.
+6. The authorization code can then be used by the client in exchange for the access token.
+- The authorization code is a random number and sender constraint token.
+- Access tokens have a very short expiry time.
+- Access token circulation is not safe especially via the browser.
+- As access token are bearer tokens they have a very short expiry time. 
+- A refresh token can be used by the client to give a new access token.
+- Refresh tokens need to be stored securely on the client. If they are leaked they can be used by a malicious party to keep re-requesting access tokens. Hence they need to have expiry date and single use.
+- Each time an access token is retrieved a new refresh token is issued as well.
+![](https://github.com/Amitha353/Angular_Projects/blob/main/Spring-Oauth2/images/Oauth2.PNG) 
